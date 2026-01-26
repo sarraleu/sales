@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Client;
+use Illuminate\Support\Facades\Hash;
+
 
 class ClientController extends Controller
 {
@@ -28,6 +30,7 @@ class ClientController extends Controller
             'code' => 'required|string|max:255|unique:clients,code',
             'raison' => 'required|string|max:255',
             'email' => 'required|email|max:255',
+            'password' => 'required|string|min:8',
             'adresse' => 'nullable|string|max:255',
             'tel' => 'required|string|max:50',
             'fax' => 'nullable|string|max:50',
@@ -53,7 +56,7 @@ class ClientController extends Controller
             'secteur_activite_id.required' => 'قطاع النشاط إجباري',
             'secteur_activite_id.exists' => 'قطاع النشاط المختار غير موجود',
         ]);
-
+ $validated['password'] = Hash::make($validated['password']);
         return Client::create($validated);
     }
 

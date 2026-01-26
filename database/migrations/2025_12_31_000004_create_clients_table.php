@@ -22,7 +22,7 @@ return new class extends Migration
            
             $table->string('password');
     $table->enum('role', ['admin', 'client'])->default('client');
-
+$table->rememberToken();
 
           $table->string('adresse')->nullable();
             $table->string('tel');

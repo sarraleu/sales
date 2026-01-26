@@ -11,6 +11,8 @@ use Illuminate\Notifications\Notifiable;
 class Client extends Authenticatable
 
 {
+use HasApiTokens, HasFactory, Notifiable;
+
     protected $fillable = [
         'code','raison','email','adresse','tel','fax',
         'rc','nif','nis','art',
